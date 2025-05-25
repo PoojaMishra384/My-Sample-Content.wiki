@@ -79,17 +79,21 @@ GET https://api.openweathermap.org/data/2.5/weather?lat=28.6139&lon=77.2090&appi
   "name": "Delhi"
 }
 
-<html>
-<body>
-<!--StartFragment--><h2 data-start="2617" data-end="2636">❌ Error Messages</h2>
-<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
-HTTP Status | Error Code | Description
--- | -- | --
-401 | Invalid API key | The API key is missing or incorrect.
-404 | City not found | The specified location does not exist.
-429 | Too many requests | Rate limit exceeded.
-500 | Internal server error | A temporary issue on the server.
+### ❌ Error Messages
 
-</div></div><!--EndFragment-->
-</body>
-</html>
+| HTTP Status | Error Code             | Description                                               |
+|-------------|------------------------|-----------------------------------------------------------|
+| 401         | Invalid API key        | The API key is missing, incorrect, or expired.            |
+| 404         | City not found         | The requested location could not be found.                |
+| 429         | Too many requests      | You have exceeded the rate limit for your subscription.   |
+| 500         | Internal server error  | A temporary problem occurred on the server.               |
+
+---
+
+### 🚦 Rate Limits
+
+| Plan         | Requests per Minute | Notes                                           |
+|--------------|---------------------|-------------------------------------------------|
+| Free         | 60                  | Best for development, testing, and small apps.  |
+| Startup      | 600                 | Requires a paid subscription.                  |
+| Professional | 3000+               | High-throughput access, depends on pricing tier.|
