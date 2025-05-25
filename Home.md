@@ -14,6 +14,7 @@ To access the API, an API key is required.
 | Personal   | (register) | Get a free key at [api.nasa.gov](https://api.nasa.gov) |
 
 Add it as a query parameter:
+?api_key=YOUR_API_KEY
 
 
 
@@ -29,7 +30,7 @@ Add it as a query parameter:
 
 ## 📄 HTTP Method
 
-
+GET
 ---
 
 ## 🧾 Query Parameters
