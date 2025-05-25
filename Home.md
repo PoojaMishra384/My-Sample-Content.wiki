@@ -1,27 +1,29 @@
 # 🌌 NASA Astronomy Picture of the Day (APOD) API Documentation
 
-This API provides access to NASA's Astronomy Picture of the Day (APOD), featuring a daily image or video along with a brief explanation written by a professional astronomer.
-
-## 🔑 API Key
-
-To use the APOD API, you'll need a free API key.
-
-**How to get your API key:**
-
-1. Visit the [NASA API Portal](https://api.nasa.gov/)
-2. Fill out the registration form
-3. You'll receive your API key by email
-
-> ✅ For testing, you can use the demo key: `DEMO_KEY` (but it has usage limits)
+The **NASA APOD API** lets you retrieve images or videos of celestial events along with descriptions written by NASA astronomers.
 
 ---
 
-## 📥 Endpoint
+## 🔑 Authentication
 
-**Base URL:**
+To access the API, an API key is required.
 
-https://api.nasa.gov/planetary/apod
+| Type       | Key        | Notes                                           |
+|------------|------------|-------------------------------------------------|
+| Demo Key   | DEMO_KEY   | Shared key with rate limits                     |
+| Personal   | (register) | Get a free key at [api.nasa.gov](https://api.nasa.gov) |
 
+Add it as a query parameter:
+
+
+
+---
+
+## 📍 Endpoint
+
+| Purpose                  | URL                                           | Method |
+|--------------------------|-----------------------------------------------|--------|
+| Get daily APOD image     | `https://api.nasa.gov/planetary/apod`         | GET    |
 
 ---
 
@@ -32,50 +34,110 @@ https://api.nasa.gov/planetary/apod
 
 ## 🧾 Query Parameters
 
-| Parameter  | Type    | Required | Description                                                  |
-|------------|---------|----------|--------------------------------------------------------------|
-| `api_key`  | string  | Yes      | Your NASA API key                                            |
-| `date`     | string  | No       | The date of the APOD image (format: YYYY-MM-DD)             |
-| `hd`       | boolean | No       | Set to `true` to get high-resolution image                  |
-| `count`    | integer | No       | Get `n` random images (max 100)                             |
-| `thumbs`   | boolean | No       | Return video thumbnails (if media is a video)               |
+| Name         | Type     | Required | Description                                                                 |
+|--------------|----------|----------|-----------------------------------------------------------------------------|
+| `api_key`    | string   | Yes      | Your API key                                                                |
+| `date`       | string   | No       | Retrieve APOD for a specific date (YYYY-MM-DD)                              |
+| `start_date` | string   | No       | Start of date range (used with `end_date`)                                  |
+| `end_date`   | string   | No       | End of date range                                                           |
+| `count`      | integer  | No       | Number of random results (max: 100)                                         |
+| `thumbs`     | boolean  | No       | Return video thumbnails if media is a video                                 |
+| `hd`         | boolean  | No       | Return high-definition version of the image if available                    |
 
 ---
 
-## 🧪 Example Requests
+## 📤 Example Requests
 
-**Get APOD for a specific date:**
+### 1. Get APOD for a specific date
 
 GET https://api.nasa.gov/planetary/apod?api_key=YOUR_API_KEY&date=2025-05-24
 
-**Get a random APOD:**
+
+### 2. Get a random APOD
 
 GET https://api.nasa.gov/planetary/apod?api_key=YOUR_API_KEY&count=1
 
 
-> Replace `YOUR_API_KEY` with your actual API key
+### 3. Get a date range
+
+GET https://api.nasa.gov/planetary/apod?api_key=YOUR_API_KEY&start_date=2025-05-20&end_date=2025-05-24
+
 
 ---
 
-## 📤 Example Response (JSON)
+## 📦 Response Structure
 
+### 🔁 Single Item Response
+
+| Field         | Type    | Description                                  |
+|---------------|---------|----------------------------------------------|
+| `date`        | string  | Date of the APOD image                        |
+| `explanation` | string  | Description of the image                      |
+| `hdurl`       | string  | High-resolution image URL (if available)     |
+| `media_type`  | string  | `"image"` or `"video"`                       |
+| `title`       | string  | Title of the APOD                             |
+| `url`         | string  | Image or video URL                            |
+
+**Example:**
 ```json
 {
   "date": "2025-05-24",
-  "explanation": "A brief description of the image or video.",
+  "explanation": "A beautiful galaxy captured by Hubble...",
   "hdurl": "https://apod.nasa.gov/apod/image/2305/example_hd.jpg",
   "media_type": "image",
-  "service_version": "v1",
-  "title": "Astronomy Picture Title",
+  "title": "Andromeda Awakens",
   "url": "https://apod.nasa.gov/apod/image/2305/example.jpg"
 }
 
+🔁 Multiple Items Response (for count or date range)
+Returns an array of APOD items.
 
-##  Error Response Example
+[
+  {
+    "date": "2025-05-23",
+    "title": "Eclipse Over Mountains",
+    "media_type": "image",
+    "url": "https://apod.nasa.gov/apod/image/eclipse.jpg",
+    "explanation": "Explanation text..."
+  },
+  {
+    "date": "2025-05-22",
+    "title": "Hubble Sees New Star",
+    "media_type": "image",
+    "url": "https://apod.nasa.gov/apod/image/star.jpg",
+    "explanation": "Explanation text..."
+  }
+]
+
+
+### ❌ Error Messages
+
+| HTTP Status | Error Code            | Description                                                                 |
+|-------------|-----------------------|-----------------------------------------------------------------------------|
+| 400         | INVALID_DATE          | The date or date range is invalid or out of supported range.               |
+| 403         | API_KEY_INVALID       | The API key is missing or incorrect.                                       |
+| 403         | RATE_LIMIT_EXCEEDED   | Exceeded the allowed number of requests per hour.                          |
+| 500         | SERVER_ERROR          | Internal server error. Please try again later.   
+
+
+
+
+Example Error:
+
 {
   "error": {
     "code": "API_KEY_INVALID",
     "message": "An invalid api_key was supplied. Get one at https://api.nasa.gov"
   }
 }
+
+
+### 🚦 Rate Limits
+
+| API Key Type | Requests per Hour | Notes                                                 |
+|--------------|------------------|-------------------------------------------------------|
+| DEMO_KEY     | 30               | Shared across all users. Not suitable for production. |
+| Personal Key | 1000+            | Recommended. Get yours at [https://api.nasa.gov](https://api.nasa.gov). |
+
+---
 
