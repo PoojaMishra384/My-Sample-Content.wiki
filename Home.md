@@ -78,7 +78,7 @@ GET https://api.openweathermap.org/data/2.5/weather?lat=28.6139&lon=77.2090&appi
   },
   "name": "Delhi"
 }
-
+---
 ### ❌ Error Messages
 
 | HTTP Status | Error Code             | Description                                               |
@@ -97,3 +97,4 @@ GET https://api.openweathermap.org/data/2.5/weather?lat=28.6139&lon=77.2090&appi
 | Free         | 60                  | Best for development, testing, and small apps.  |
 | Startup      | 600                 | Requires a paid subscription.                  |
 | Professional | 3000+               | High-throughput access, depends on pricing tier.|
+---
