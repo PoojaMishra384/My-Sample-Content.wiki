@@ -53,6 +53,26 @@ GET https://api.openweathermap.org/data/2.5/weather?lat=28.6139&lon=77.2090&appi
 
 ---
 
+### ❌ Error Messages
+
+| HTTP Status | Error Code             | Description                                               |
+|-------------|------------------------|-----------------------------------------------------------|
+| 401         | Invalid API key        | The API key is missing, incorrect, or expired.            |
+| 404         | City not found         | The requested location could not be found.                |
+| 429         | Too many requests      | You have exceeded the rate limit for your subscription.   |
+| 500         | Internal server error  | A temporary problem occurred on the server.               |
+
+---
+
+### 🚦 Rate Limits
+
+| Plan         | Requests per Minute | Notes                                           |
+|--------------|---------------------|-------------------------------------------------|
+| Free         | 60                  | Best for development, testing, and small apps.  |
+| Startup      | 600                 | Requires a paid subscription.                  |
+| Professional | 3000+               | High-throughput access, depends on pricing tier.|
+
+
 ## 📦 Response Structure
 
 ```json
@@ -79,21 +99,3 @@ GET https://api.openweathermap.org/data/2.5/weather?lat=28.6139&lon=77.2090&appi
   "name": "Delhi"
 }
 
-### ❌ Error Messages
-
-| HTTP Status | Error Code             | Description                                               |
-|-------------|------------------------|-----------------------------------------------------------|
-| 401         | Invalid API key        | The API key is missing, incorrect, or expired.            |
-| 404         | City not found         | The requested location could not be found.                |
-| 429         | Too many requests      | You have exceeded the rate limit for your subscription.   |
-| 500         | Internal server error  | A temporary problem occurred on the server.               |
-
----
-
-### 🚦 Rate Limits
-
-| Plan         | Requests per Minute | Notes                                           |
-|--------------|---------------------|-------------------------------------------------|
-| Free         | 60                  | Best for development, testing, and small apps.  |
-| Startup      | 600                 | Requires a paid subscription.                  |
-| Professional | 3000+               | High-throughput access, depends on pricing tier.|
