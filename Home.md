@@ -1,142 +1,95 @@
-# 🌌 NASA Astronomy Picture of the Day (APOD) API Documentation
+# 🌦️ OpenWeatherMap API Documentation - Current Weather Data
 
-The **NASA APOD API** lets you retrieve images or videos of celestial events along with descriptions written by NASA astronomers.
+The **OpenWeatherMap API** provides current weather data for any location worldwide. You can fetch temperature, humidity, weather conditions, wind speed, and more.
 
 ---
 
 ## 🔑 Authentication
 
-To access the API, an API key is required.
+You must sign up to get your **API key** at: [https://openweathermap.org/api](https://openweathermap.org/api)
 
-| Type       | Key        | Notes                                           |
-|------------|------------|-------------------------------------------------|
-| Demo Key   | DEMO_KEY   | Shared key with rate limits                     |
-| Personal   | (register) | Get a free key at [api.nasa.gov](https://api.nasa.gov) |
+Pass the API key as a query parameter:
 
-Add it as a query parameter:
-?api_key=YOUR_API_KEY
-
+?appid=YOUR_API_KEY
 
 
 ---
 
 ## 📍 Endpoint
 
-| Purpose                  | URL                                           | Method |
-|--------------------------|-----------------------------------------------|--------|
-| Get daily APOD image     | `https://api.nasa.gov/planetary/apod`         | GET    |
+| Purpose               | URL                                          | Method |
+|-----------------------|----------------------------------------------|--------|
+| Current Weather Data  | `https://api.openweathermap.org/data/2.5/weather` | GET    |
 
 ---
 
 ## 📄 HTTP Method
-
 GET
+
 ---
 
 ## 🧾 Query Parameters
 
-| Name         | Type     | Required | Description                                                                 |
-|--------------|----------|----------|-----------------------------------------------------------------------------|
-| `api_key`    | string   | Yes      | Your API key                                                                |
-| `date`       | string   | No       | Retrieve APOD for a specific date (YYYY-MM-DD)                              |
-| `start_date` | string   | No       | Start of date range (used with `end_date`)                                  |
-| `end_date`   | string   | No       | End of date range                                                           |
-| `count`      | integer  | No       | Number of random results (max: 100)                                         |
-| `thumbs`     | boolean  | No       | Return video thumbnails if media is a video                                 |
-| `hd`         | boolean  | No       | Return high-definition version of the image if available                    |
+| Name      | Type    | Required | Description                                                                 |
+|-----------|---------|----------|-----------------------------------------------------------------------------|
+| `q`       | string  | No       | City name (e.g., `q=London`)                                                |
+| `lat`     | float   | No       | Latitude (use with `lon`)                                                  |
+| `lon`     | float   | No       | Longitude (use with `lat`)                                                 |
+| `appid`   | string  | Yes      | Your API key                                                               |
+| `units`   | string  | No       | Units of measurement: `standard`, `metric`, or `imperial` (default: `standard`) |
+| `lang`    | string  | No       | Language for response data (e.g., `lang=fr` for French)                    |
 
 ---
 
 ## 📤 Example Requests
 
-### 1. Get APOD for a specific date
+### 1. Get current weather by city name
 
-GET https://api.nasa.gov/planetary/apod?api_key=YOUR_API_KEY&date=2025-05-24
+GET https://api.openweathermap.org/data/2.5/weather?q=Delhi&appid=YOUR_API_KEY&units=metric
 
+### 2. Get weather by geographic coordinates
 
-### 2. Get a random APOD
-
-GET https://api.nasa.gov/planetary/apod?api_key=YOUR_API_KEY&count=1
-
-
-### 3. Get a date range
-
-GET https://api.nasa.gov/planetary/apod?api_key=YOUR_API_KEY&start_date=2025-05-20&end_date=2025-05-24
-
+GET https://api.openweathermap.org/data/2.5/weather?lat=28.6139&lon=77.2090&appid=YOUR_API_KEY
 
 ---
 
 ## 📦 Response Structure
 
-### 🔁 Single Item Response
-
-| Field         | Type    | Description                                  |
-|---------------|---------|----------------------------------------------|
-| `date`        | string  | Date of the APOD image                        |
-| `explanation` | string  | Description of the image                      |
-| `hdurl`       | string  | High-resolution image URL (if available)     |
-| `media_type`  | string  | `"image"` or `"video"`                       |
-| `title`       | string  | Title of the APOD                             |
-| `url`         | string  | Image or video URL                            |
-
-**Example:**
 ```json
 {
-  "date": "2025-05-24",
-  "explanation": "A beautiful galaxy captured by Hubble...",
-  "hdurl": "https://apod.nasa.gov/apod/image/2305/example_hd.jpg",
-  "media_type": "image",
-  "title": "Andromeda Awakens",
-  "url": "https://apod.nasa.gov/apod/image/2305/example.jpg"
-}
-
-🔁 Multiple Items Response (for count or date range)
-Returns an array of APOD items.
-
-[
-  {
-    "date": "2025-05-23",
-    "title": "Eclipse Over Mountains",
-    "media_type": "image",
-    "url": "https://apod.nasa.gov/apod/image/eclipse.jpg",
-    "explanation": "Explanation text..."
+  "coord": { "lon": 77.209, "lat": 28.6139 },
+  "weather": [
+    {
+      "id": 721,
+      "main": "Haze",
+      "description": "haze",
+      "icon": "50d"
+    }
+  ],
+  "main": {
+    "temp": 32.0,
+    "feels_like": 33.1,
+    "pressure": 1013,
+    "humidity": 45
   },
-  {
-    "date": "2025-05-22",
-    "title": "Hubble Sees New Star",
-    "media_type": "image",
-    "url": "https://apod.nasa.gov/apod/image/star.jpg",
-    "explanation": "Explanation text..."
-  }
-]
-
-
-### ❌ Error Messages
-
-| HTTP Status | Error Code            | Description                                                                 |
-|-------------|-----------------------|-----------------------------------------------------------------------------|
-| 400         | INVALID_DATE          | The date or date range is invalid or out of supported range.               |
-| 403         | API_KEY_INVALID       | The API key is missing or incorrect.                                       |
-| 403         | RATE_LIMIT_EXCEEDED   | Exceeded the allowed number of requests per hour.                          |
-| 500         | SERVER_ERROR          | Internal server error. Please try again later.   
-
-
-
-
-Example Error:
-
-{
-  "error": {
-    "code": "API_KEY_INVALID",
-    "message": "An invalid api_key was supplied. Get one at https://api.nasa.gov"
-  }
+  "wind": {
+    "speed": 2.06,
+    "deg": 70
+  },
+  "name": "Delhi"
 }
 
+<html>
+<body>
+<!--StartFragment--><h2 data-start="2617" data-end="2636">❌ Error Messages</h2>
+<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
+HTTP Status | Error Code | Description
+-- | -- | --
+401 | Invalid API key | The API key is missing or incorrect.
+404 | City not found | The specified location does not exist.
+429 | Too many requests | Rate limit exceeded.
+500 | Internal server error | A temporary issue on the server.
 
-### 🚦 Rate Limits
-
-| API Key Type | Requests per Hour | Notes                                                 |
-|--------------|------------------|-------------------------------------------------------|
-| DEMO_KEY     | 30               | Shared across all users. Not suitable for production. |
-| Personal Key | 1000+            | Recommended. Get yours at [https://api.nasa.gov](https://api.nasa.gov). |
-
+</div></div><!--EndFragment-->
+</body>
+</html>
