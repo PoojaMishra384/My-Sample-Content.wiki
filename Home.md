@@ -139,5 +139,3 @@ Example Error:
 | DEMO_KEY     | 30               | Shared across all users. Not suitable for production. |
 | Personal Key | 1000+            | Recommended. Get yours at [https://api.nasa.gov](https://api.nasa.gov). |
 
----
-
