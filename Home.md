@@ -1,101 +1,128 @@
-# 🌦️ OpenWeatherMap API Documentation - Current Weather Data
-
-The **OpenWeatherMap API** provides current weather data for any location worldwide. You can fetch temperature, humidity, weather conditions, wind speed, and more.
+# 📘 API Documentation
 
 ---
 
-## 🔑 Authentication
-
-You must sign up to get your **API key** at: [https://openweathermap.org/api](https://openweathermap.org/api)
-
-Pass the API key as a query parameter:
-
-?appid=YOUR_API_KEY
-
-
----
-
-## 📍 Endpoint
-
-| Purpose               | URL                                          | Method |
-|-----------------------|----------------------------------------------|--------|
-| Current Weather Data  | `https://api.openweathermap.org/data/2.5/weather` | GET    |
+## 🔹 API Overview
+- **API Name**: [Your API Name]
+- **Version**: v1
+- **Base URL**: `https://api.example.com/v1`
+- **Description**: A brief summary of what your API does.
+- **Authentication**: Bearer Token / OAuth2 / API Key
+- **Format**: JSON
+- **Rate Limits**: 1000 requests per hour
 
 ---
 
-## 📄 HTTP Method
-GET
+## 🔹 Authentication
+
+### ✅ Method: Bearer Token
+
+Authorization: Bearer {access_token}
+
+- **How to Get Token**: [Explain OAuth flow or API key generation]
+- **Token Expiry**: 1 hour
+- **Scopes (if applicable)**: `read`, `write`, `admin`
 
 ---
 
-## 🧾 Query Parameters
+## 🔹 Endpoint: `GET /users`
 
-| Name      | Type    | Required | Description                                                                 |
-|-----------|---------|----------|-----------------------------------------------------------------------------|
-| `q`       | string  | No       | City name (e.g., `q=London`)                                                |
-| `lat`     | float   | No       | Latitude (use with `lon`)                                                  |
-| `lon`     | float   | No       | Longitude (use with `lat`)                                                 |
-| `appid`   | string  | Yes      | Your API key                                                               |
-| `units`   | string  | No       | Units of measurement: `standard`, `metric`, or `imperial` (default: `standard`) |
-| `lang`    | string  | No       | Language for response data (e.g., `lang=fr` for French)                    |
+### ✅ Get a list of all users
 
----
+| Field        | Description                        |
+|--------------|------------------------------------|
+| **Method**   | `GET`                              |
+| **URL**      | `/users`                           |
+| **Auth**     | Required                           |
+| **Response** | 200 OK (JSON)                      |
 
-## 📤 Example Requests
+### 🔸 Request Example
 
-### 1. Get current weather by city name
+```bash
+curl -X GET "https://api.example.com/v1/users" \
+-H "Authorization: Bearer YOUR_TOKEN"
 
-GET https://api.openweathermap.org/data/2.5/weather?q=Delhi&appid=YOUR_API_KEY&units=metric
+| Name       | Type       |     Required            | Description |
+|------------|-----------|---------------------|--------------|
+| **page**   | `int`        |          `No`           | `Page Number`|
+| **limit**      | `int`     | `No`                      |`No of Items per page`|
 
-### 2. Get weather by geographic coordinates
-
-GET https://api.openweathermap.org/data/2.5/weather?lat=28.6139&lon=77.2090&appid=YOUR_API_KEY
-
----
-
-### ❌ Error Messages
-
-| HTTP Status | Error Code             | Description                                               |
-|-------------|------------------------|-----------------------------------------------------------|
-| 401         | Invalid API key        | The API key is missing, incorrect, or expired.            |
-| 404         | City not found         | The requested location could not be found.                |
-| 429         | Too many requests      | You have exceeded the rate limit for your subscription.   |
-| 500         | Internal server error  | A temporary problem occurred on the server.               |
-
----
-
-### 🚦 Rate Limits
-
-| Plan         | Requests per Minute | Notes                                           |
-|--------------|---------------------|-------------------------------------------------|
-| Free         | 60                  | Best for development, testing, and small apps.  |
-| Startup      | 600                 | Requires a paid subscription.                  |
-| Professional | 3000+               | High-throughput access, depends on pricing tier.|
-
-
-## 📦 Response Structure
-
-```json
+🔸 Response Example (200 OK)
 {
-  "coord": { "lon": 77.209, "lat": 28.6139 },
-  "weather": [
+  "data": [
     {
-      "id": 721,
-      "main": "Haze",
-      "description": "haze",
-      "icon": "50d"
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com"
     }
   ],
-  "main": {
-    "temp": 32.0,
-    "feels_like": 33.1,
-    "pressure": 1013,
-    "humidity": 45
-  },
-  "wind": {
-    "speed": 2.06,
-    "deg": 70
-  },
-  "name": "Delhi"
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 100
+  }
 }
+
+🔸 Error Responses
+
+| Status Code     | Error Message                        | Description |
+|--------------|------------------------------------|--------------|
+| **401**   | `unauthorised`                              |Missing or invalid token|
+| **403**      | `Forbidden`                           | User doesnot have permission|
+| **500**     | `Internal Server Error`                         | Unexpected failure on server |
+
+🔹 Endpoint: POST /users
+✅ Create a new user
+
+| Field        | Description                        |
+|--------------|------------------------------------|
+| **Method**   | `Post`                              |
+| **URL**      | `/users`                           |
+| **Auth**     | Required                           |
+| **Response** | 201 Created (JSON)                      |
+|Payload | JSON|
+
+🔸 Request Body
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "SecurePass123!"
+}
+
+🔸 Request Body Parameters
+
+| Field        | Type     | Required                        | Description |
+|--------------|------------------------------------|
+| **name**   | string                              | Yes | Full name of the user|
+| **email**      | string                          |Yes | Valid email address|
+| **password**     | string                    | Yes       | Minimum 8 char|
+
+🔸 Response Example (201 Created)
+
+{
+  "id": 2,
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "created_at": "2025-05-26T10:23:00Z"
+}
+
+🔹 Pagination, Filtering & Sorting
+Use ?page=2&limit=10 for pagination.
+
+Use ?sort=name or ? filter[status]=active for sorting and filtering.
+
+🔹 SDKs & Tools
+[Link to Postman Collection]
+
+[Link to JavaScript SDK]
+
+[Link to Python SDK]
+
+🔹 Support
+Contact: support@example.com
+
+Docs: [https://docs.example.com]
+
+Status Page: [https://status.example.com]
 
