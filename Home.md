@@ -48,8 +48,8 @@ curl -X GET "https://api.example.com/v1/users" \
 
 | Name  | Type | Required | Description          |
 |-------|------|----------|----------------------|
-| page  | int  | No       | Page number          |
-| limit | int  | No       | No of items per page |
+| **page**  | int  | No       | Page number          |
+| **limit** | int  | No       | No of items per page |
 
 ---
 
