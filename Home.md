@@ -52,7 +52,7 @@ curl -X GET "https://api.example.com/v1/users" \
 | **limit** | int  | No       | No of items per page |
 
 ---
-
+```
 🔸 Response Example (200 OK)
 {
   "data": [
@@ -68,6 +68,7 @@ curl -X GET "https://api.example.com/v1/users" \
     "total": 100
   }
 }
+```
 
 ---
 
