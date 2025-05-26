@@ -42,6 +42,7 @@ Authorization: Bearer {access_token}
 curl -X GET "https://api.example.com/v1/users" \
 -H "Authorization: Bearer YOUR_TOKEN"
 
+🔸 Query Parameters
 
 | Name       | Type       |     Required            | Description |
 |------------|-----------|---------------------|--------------|
