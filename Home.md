@@ -44,11 +44,10 @@ curl -X GET "https://api.example.com/v1/users" \
 
 🔸 Query Parameters
 
-| Name       | Type      |     Required        | Description         |
-|------------|-----------|---------------------|---------------------|
-| page  | int       |          No         | Page Number         |
-| limit  | int       | No                  | No of Items per page|
-
+| Name  | Type | Required | Description          |
+|-------|------|----------|----------------------|
+| page  | int  | No       | Page number          |
+| limit | int  | No       | No of items per page |
 
 🔸 Response Example (200 OK)
 {
