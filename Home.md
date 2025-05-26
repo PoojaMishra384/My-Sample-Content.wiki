@@ -42,10 +42,12 @@ Authorization: Bearer {access_token}
 curl -X GET "https://api.example.com/v1/users" \
 -H "Authorization: Bearer YOUR_TOKEN"
 
+
 | Name       | Type       |     Required            | Description |
 |------------|-----------|---------------------|--------------|
 | **page**   | `int`        |          `No`           | `Page Number`|
 | **limit**      | `int`     | `No`                      |`No of Items per page`|
+
 
 🔸 Response Example (200 OK)
 {
