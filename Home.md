@@ -106,11 +106,19 @@ curl -X GET "https://api.example.com/v1/users" \
 
 🔸 Request Body Parameters
 
-| Field        | Type     | Required                        | Description |
-|--------------|------------------------------------|
-| **name**   | string                              | Yes | Full name of the user|
-| **email**      | string                          |Yes | Valid email address|
-| **password**     | string                    | Yes       | Minimum 8 char|
+<html>
+<body>
+<!--StartFragment--><h3 data-start="2671" data-end="2701">🔸 Request Body Parameters</h3>
+<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
+Field | Type | Required | Description
+-- | -- | -- | --
+name | string | Yes | Full name of the user
+email | string | Yes | Valid email address
+password | string | Yes | Minimum 8 characters
+
+</div></div><!--EndFragment-->
+</body>
+</html>
 
 ---
 
@@ -124,6 +132,19 @@ curl -X GET "https://api.example.com/v1/users" \
 }
 
 ---
+<html>
+<body>
+<!--StartFragment--><h3 data-start="2671" data-end="2701">🔸 Request Body Parameters</h3>
+<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
+Field | Type | Required | Description
+-- | -- | -- | --
+name | string | Yes | Full name of the user
+email | string | Yes | Valid email address
+password | string | Yes | Minimum 8 characters
+
+</div></div><!--EndFragment-->
+</body>
+</html>
 
 🔹 Pagination, Filtering & Sorting
 Use ?page=2&limit=10 for pagination.
