@@ -41,6 +41,7 @@ Authorization: Bearer {access_token}
 ```bash
 curl -X GET "https://api.example.com/v1/users" \
 -H "Authorization: Bearer YOUR_TOKEN"
+---
 
 🔸 Query Parameters
 
@@ -48,6 +49,7 @@ curl -X GET "https://api.example.com/v1/users" \
 |-------|------|----------|----------------------|
 | page  | int  | No       | Page number          |
 | limit | int  | No       | No of items per page |
+---
 
 🔸 Response Example (200 OK)
 {
@@ -64,6 +66,7 @@ curl -X GET "https://api.example.com/v1/users" \
     "total": 100
   }
 }
+---
 
 🔸 Error Responses
 
@@ -72,7 +75,7 @@ curl -X GET "https://api.example.com/v1/users" \
 | **401**   | `unauthorised`                              |Missing or invalid token|
 | **403**      | `Forbidden`                           | User doesnot have permission|
 | **500**     | `Internal Server Error`                         | Unexpected failure on server |
-
+---
 🔹 Endpoint: POST /users
 ✅ Create a new user
 
@@ -83,6 +86,7 @@ curl -X GET "https://api.example.com/v1/users" \
 | **Auth**     | Required                           |
 | **Response** | 201 Created (JSON)                      |
 |Payload | JSON|
+---
 
 🔸 Request Body
 
@@ -91,6 +95,7 @@ curl -X GET "https://api.example.com/v1/users" \
   "email": "jane@example.com",
   "password": "SecurePass123!"
 }
+---
 
 🔸 Request Body Parameters
 
@@ -100,6 +105,7 @@ curl -X GET "https://api.example.com/v1/users" \
 | **email**      | string                          |Yes | Valid email address|
 | **password**     | string                    | Yes       | Minimum 8 char|
 
+---
 🔸 Response Example (201 Created)
 
 {
@@ -108,19 +114,20 @@ curl -X GET "https://api.example.com/v1/users" \
   "email": "jane@example.com",
   "created_at": "2025-05-26T10:23:00Z"
 }
+---
 
 🔹 Pagination, Filtering & Sorting
 Use ?page=2&limit=10 for pagination.
 
 Use ?sort=name or ? filter[status]=active for sorting and filtering.
-
+---
 🔹 SDKs & Tools
 [Link to Postman Collection]
 
 [Link to JavaScript SDK]
 
 [Link to Python SDK]
-
+---
 🔹 Support
 Contact: support@example.com
 
