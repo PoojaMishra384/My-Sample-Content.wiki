@@ -25,5 +25,38 @@ x-api-key        |	reqres-free-v1|
 
 Request Payload (Body):
 
+```
+{
+  "name": "John Doe",
+  "job": "Software Developer"
+}
+
+```
+
+```
+Sample cURL:
+curl -X POST https://reqres.in/api/users \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: reqres-free-v1" \
+  -d '{"name": "John Doe", "job": "Software Developer"}'
+
+```
+Success Response 
 ![Image](https://github.com/user-attachments/assets/3fa74332-b210-4064-a8f9-f4af38321f1d)
+
+
+🔁 2. Update an Existing User
+*  Endpoint: /users/{id}
+*  Method: PUT
+Request Payload:
+```
+{
+  "name": "Jane Smith",
+  "job": "Product Manager"
+}
+```
+Success Response 
+
+
+
 
