@@ -68,7 +68,7 @@ curl -X POST https://reqres.in/api/users \
 
 ![Image](https://github.com/user-attachments/assets/679a31ce-cc06-4045-ab19-4eff39385393)
 
-📥 # 3. Get a Single User
+# 📥 3. Get a Single User
 *  Endpoint: /users/{id}
 *  Method: GET
 ```
