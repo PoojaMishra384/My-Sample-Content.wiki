@@ -26,7 +26,7 @@ Content-Type |	application/json|
 x-api-key        |	reqres-free-v1|
 
 
-📤 # 1. Create a New User
+# 📤 1. Create a New User
 *  Endpoint: /users
 *  Method: POST
 *  Description: Creates a new user record.
