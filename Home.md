@@ -25,5 +25,5 @@ x-api-key        |	reqres-free-v1|
 
 Request Payload (Body):
 
-
+![Image](https://github.com/user-attachments/assets/3fa74332-b210-4064-a8f9-f4af38321f1d)
 
