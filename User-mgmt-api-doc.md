@@ -3,6 +3,7 @@
 
 ## **Overview**
 The User Management API allows you to create, retrieve, update, and delete user accounts in your application. This documentation covers essential endpoints for user registration, authentication, profile updates, and account deletion. It also explains how to send payloads, use API keys for authorization, and test requests using tools like Postman.
+
 API Base URL:
 https://reqres.in/api
 
@@ -16,6 +17,7 @@ x-api-key: reqres-free-v1
 
 **NOTE**: Include this in the Headers tab in Postman.
 ________________________________________
+
 ## 🔧 Common Headers (for all endpoints)
 
 Header Name|	Value |
