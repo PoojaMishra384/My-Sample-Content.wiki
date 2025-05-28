@@ -60,8 +60,8 @@ curl -X POST https://reqres.in/api/users \
 ## Request Payload(body):
 ```
 {
-  "name": "Jane Smith",
-  "job": "Product Manager"
+  "name": "John Doe",
+  "job": "Tech Writer"
 }
 ```
 ## Success Response: 
