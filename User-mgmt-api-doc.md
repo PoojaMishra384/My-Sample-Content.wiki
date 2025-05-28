@@ -1,14 +1,19 @@
-📘 User Management API Documentation 
+# 📘 User Management API Documentation 
+***
+
+
 API Base URL:
 https://reqres.in/api
 This API allows you to test creating, updating, retrieving, and deleting user data with fake but realistic responses.
 ________________________________________
-🔐 Authentication (Updated)
+🔐 Authentication 
 *  This API is free for public use.
 *  For over 100 requests/day or when using Postman, an API key is now required.
+
 API Key:
 x-api-key: reqres-free-v1
-**NOTE:**Include this in the Headers tab in Postman.
+
+**NOTE**:Include this in the Headers tab in Postman.
 ________________________________________
 🔧 Common Headers (for all endpoints)
 
@@ -79,3 +84,4 @@ Success Response:
 
 
 
+``
