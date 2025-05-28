@@ -1,21 +1,22 @@
 # 📘 User Management API Documentation 
 ***
 
-
+## **Overview**
+The User Management API allows you to create, retrieve, update, and delete user accounts in your application. This documentation covers essential endpoints for user registration, authentication, profile updates, and account deletion. It also explains how to send payloads, use API keys for authorization, and test requests using tools like Postman.
 API Base URL:
 https://reqres.in/api
-This API allows you to test creating, updating, retrieving, and deleting user data with fake but realistic responses.
+
 ________________________________________
-🔐 Authentication 
+## 🔐 Authentication 
 *  This API is free for public use.
-*  For over 100 requests/day or when using Postman, an API key is now required.
+*  For over 100 requests/day or when using Postman, an API key is required.
 
 API Key:
 x-api-key: reqres-free-v1
 
 **NOTE**:Include this in the Headers tab in Postman.
 ________________________________________
-🔧 Common Headers (for all endpoints)
+## 🔧 Common Headers (for all endpoints)
 
 Header Name|	Value |
 ---------------|--------|
@@ -23,12 +24,12 @@ Content-Type |	application/json|
 x-api-key        |	reqres-free-v1|
 
 
-📤 1. Create a New User
+📤 # 1. Create a New User
 *  Endpoint: /users
 *  Method: POST
 *  Description: Creates a new user record.
 
-Request Payload (Body):
+## Request Payload (Body):
 
 ```
 {
@@ -46,25 +47,26 @@ curl -X POST https://reqres.in/api/users \
   -d '{"name": "John Doe", "job": "Software Developer"}'
 
 ```
-Success Response 
+## Success Response 
 ![Image](https://github.com/user-attachments/assets/3fa74332-b210-4064-a8f9-f4af38321f1d)
 
 
-🔁 2. Update an Existing User
+#  🔁 2. Update an Existing User
 *  Endpoint: /users/{id}
 *  Method: PUT
-Request Payload:
+
+## Request Payload:
 ```
 {
   "name": "Jane Smith",
   "job": "Product Manager"
 }
 ```
-Success Response 
+## Success Response 
 
 ![Image](https://github.com/user-attachments/assets/679a31ce-cc06-4045-ab19-4eff39385393)
 
-📥 4. Get a Single User
+📥 # 3. Get a Single User
 *  Endpoint: /users/{id}
 *  Method: GET
 ```
@@ -72,7 +74,7 @@ Example:
 curl -X GET https://reqres.in/api/users/2 
   -H "x-api-key: reqres-free-v1"
 ```
-Success Response:
+## Success Response:
 
 ![Image](https://github.com/user-attachments/assets/edbdf3cb-a290-477d-8ad7-31992c8ca7d1)
 
