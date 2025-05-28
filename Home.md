@@ -69,6 +69,8 @@ curl -X GET https://reqres.in/api/users/2
 ```
 Success Response:
 
+![Image](https://github.com/user-attachments/assets/6ddc67cd-e14d-451c-8e92-390aefa11ad9)
+
 
 
 
