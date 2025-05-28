@@ -14,7 +14,7 @@ ________________________________________
 API Key:
 x-api-key: reqres-free-v1
 
-**NOTE**:Include this in the Headers tab in Postman.
+**NOTE**: Include this in the Headers tab in Postman.
 ________________________________________
 ## 🔧 Common Headers (for all endpoints)
 
@@ -47,7 +47,7 @@ curl -X POST https://reqres.in/api/users \
   -d '{"name": "John Doe", "job": "Software Developer"}'
 
 ```
-## Success Response 
+## Success Response:
 ![Image](https://github.com/user-attachments/assets/3fa74332-b210-4064-a8f9-f4af38321f1d)
 
 
@@ -55,14 +55,14 @@ curl -X POST https://reqres.in/api/users \
 *  Endpoint: /users/{id}
 *  Method: PUT
 
-## Request Payload:
+## Request Payload(body):
 ```
 {
   "name": "Jane Smith",
   "job": "Product Manager"
 }
 ```
-## Success Response 
+## Success Response: 
 
 ![Image](https://github.com/user-attachments/assets/679a31ce-cc06-4045-ab19-4eff39385393)
 
@@ -73,10 +73,21 @@ curl -X POST https://reqres.in/api/users \
 Example:
 curl -X GET https://reqres.in/api/users/2 
   -H "x-api-key: reqres-free-v1"
+  -H "Content-Type: application/json"
 ```
+
 ## Success Response:
 
 ![Image](https://github.com/user-attachments/assets/edbdf3cb-a290-477d-8ad7-31992c8ca7d1)
+
+# 4. Delete a User
+
+*  Endpoint: /users/{id}
+*  Method: DELETE
+*  Description: Deletes the user with the specified ID.
+
+## 📤 Example Response
+Status Code: `204 No Content`
 
 
 
