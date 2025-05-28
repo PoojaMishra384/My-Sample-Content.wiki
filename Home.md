@@ -59,6 +59,19 @@ Success Response
 
 ![Image](https://github.com/user-attachments/assets/679a31ce-cc06-4045-ab19-4eff39385393)
 
+📥 4. Get a Single User
+*  Endpoint: /users/{id}
+*  Method: GET
+```
+Example:
+curl -X GET https://reqres.in/api/users/2 
+  -H "x-api-key: reqres-free-v1"
+```
+Success Response:
+
+
+
+
 
 
 
