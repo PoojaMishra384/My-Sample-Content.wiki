@@ -57,6 +57,10 @@ Request Payload:
 ```
 Success Response 
 
+![Image](https://github.com/user-attachments/assets/679a31ce-cc06-4045-ab19-4eff39385393)
+
+
+
 
 
 
